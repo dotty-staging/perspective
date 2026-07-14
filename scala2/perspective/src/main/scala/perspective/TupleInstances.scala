@@ -5,7 +5,7 @@ import cats.{Applicative, Functor}
 object TupleInstances {
 
   implicit def tuple1PerspectiveAllInstances[T1]
-      : ApplicativeKC[Tuple1F[T1]#λ] with TraverseKC[Tuple1F[T1]#λ] with DistributiveKC[Tuple1F[T1]#λ] =
+      : ApplicativeKC[Tuple1F[T1]#λ] & TraverseKC[Tuple1F[T1]#λ] & DistributiveKC[Tuple1F[T1]#λ] =
     new ApplicativeKC[Tuple1F[T1]#λ] with TraverseKC[Tuple1F[T1]#λ] with DistributiveKC[Tuple1F[T1]#λ] {
       override def pureK[A[_], C](a: Unit #~>: A): Tuple1[A[T1]] = Tuple1(a(()))
 
@@ -30,7 +30,7 @@ object TupleInstances {
     }
 
   implicit def tuple2PerspectiveAllInstances[T1, T2]
-      : ApplicativeKC[Tuple2F[T1, T2]#λ] with TraverseKC[Tuple2F[T1, T2]#λ] with DistributiveKC[Tuple2F[T1, T2]#λ] =
+      : ApplicativeKC[Tuple2F[T1, T2]#λ] & TraverseKC[Tuple2F[T1, T2]#λ] & DistributiveKC[Tuple2F[T1, T2]#λ] =
     new ApplicativeKC[Tuple2F[T1, T2]#λ] with TraverseKC[Tuple2F[T1, T2]#λ] with DistributiveKC[Tuple2F[T1, T2]#λ] {
       override def pureK[A[_], C](a: Unit #~>: A): Tuple2[A[T1], A[T2]] = Tuple2(a(()), a(()))
 
@@ -55,8 +55,8 @@ object TupleInstances {
     }
 
   implicit def tuple3PerspectiveAllInstances[T1, T2, T3]: ApplicativeKC[Tuple3F[T1, T2, T3]#λ]
-    with TraverseKC[Tuple3F[T1, T2, T3]#λ]
-    with DistributiveKC[Tuple3F[T1, T2, T3]#λ] =
+    & TraverseKC[Tuple3F[T1, T2, T3]#λ]
+    & DistributiveKC[Tuple3F[T1, T2, T3]#λ] =
     new ApplicativeKC[Tuple3F[T1, T2, T3]#λ]
       with TraverseKC[Tuple3F[T1, T2, T3]#λ]
       with DistributiveKC[Tuple3F[T1, T2, T3]#λ] {
@@ -83,8 +83,8 @@ object TupleInstances {
     }
 
   implicit def tuple4PerspectiveAllInstances[T1, T2, T3, T4]: ApplicativeKC[Tuple4F[T1, T2, T3, T4]#λ]
-    with TraverseKC[Tuple4F[T1, T2, T3, T4]#λ]
-    with DistributiveKC[Tuple4F[T1, T2, T3, T4]#λ] =
+    & TraverseKC[Tuple4F[T1, T2, T3, T4]#λ]
+    & DistributiveKC[Tuple4F[T1, T2, T3, T4]#λ] =
     new ApplicativeKC[Tuple4F[T1, T2, T3, T4]#λ]
       with TraverseKC[Tuple4F[T1, T2, T3, T4]#λ]
       with DistributiveKC[Tuple4F[T1, T2, T3, T4]#λ] {
@@ -114,8 +114,8 @@ object TupleInstances {
     }
 
   implicit def tuple5PerspectiveAllInstances[T1, T2, T3, T4, T5]: ApplicativeKC[Tuple5F[T1, T2, T3, T4, T5]#λ]
-    with TraverseKC[Tuple5F[T1, T2, T3, T4, T5]#λ]
-    with DistributiveKC[Tuple5F[T1, T2, T3, T4, T5]#λ] =
+    & TraverseKC[Tuple5F[T1, T2, T3, T4, T5]#λ]
+    & DistributiveKC[Tuple5F[T1, T2, T3, T4, T5]#λ] =
     new ApplicativeKC[Tuple5F[T1, T2, T3, T4, T5]#λ]
       with TraverseKC[Tuple5F[T1, T2, T3, T4, T5]#λ]
       with DistributiveKC[Tuple5F[T1, T2, T3, T4, T5]#λ] {
@@ -145,8 +145,8 @@ object TupleInstances {
     }
 
   implicit def tuple6PerspectiveAllInstances[T1, T2, T3, T4, T5, T6]: ApplicativeKC[Tuple6F[T1, T2, T3, T4, T5, T6]#λ]
-    with TraverseKC[Tuple6F[T1, T2, T3, T4, T5, T6]#λ]
-    with DistributiveKC[Tuple6F[T1, T2, T3, T4, T5, T6]#λ] =
+    & TraverseKC[Tuple6F[T1, T2, T3, T4, T5, T6]#λ]
+    & DistributiveKC[Tuple6F[T1, T2, T3, T4, T5, T6]#λ] =
     new ApplicativeKC[Tuple6F[T1, T2, T3, T4, T5, T6]#λ]
       with TraverseKC[Tuple6F[T1, T2, T3, T4, T5, T6]#λ]
       with DistributiveKC[Tuple6F[T1, T2, T3, T4, T5, T6]#λ] {
@@ -194,8 +194,8 @@ object TupleInstances {
 
   implicit def tuple7PerspectiveAllInstances[T1, T2, T3, T4, T5, T6, T7]
       : ApplicativeKC[Tuple7F[T1, T2, T3, T4, T5, T6, T7]#λ]
-        with TraverseKC[Tuple7F[T1, T2, T3, T4, T5, T6, T7]#λ]
-        with DistributiveKC[Tuple7F[T1, T2, T3, T4, T5, T6, T7]#λ] =
+        & TraverseKC[Tuple7F[T1, T2, T3, T4, T5, T6, T7]#λ]
+        & DistributiveKC[Tuple7F[T1, T2, T3, T4, T5, T6, T7]#λ] =
     new ApplicativeKC[Tuple7F[T1, T2, T3, T4, T5, T6, T7]#λ]
       with TraverseKC[Tuple7F[T1, T2, T3, T4, T5, T6, T7]#λ]
       with DistributiveKC[Tuple7F[T1, T2, T3, T4, T5, T6, T7]#λ] {
@@ -252,8 +252,8 @@ object TupleInstances {
 
   implicit def tuple8PerspectiveAllInstances[T1, T2, T3, T4, T5, T6, T7, T8]
       : ApplicativeKC[Tuple8F[T1, T2, T3, T4, T5, T6, T7, T8]#λ]
-        with TraverseKC[Tuple8F[T1, T2, T3, T4, T5, T6, T7, T8]#λ]
-        with DistributiveKC[Tuple8F[T1, T2, T3, T4, T5, T6, T7, T8]#λ] =
+        & TraverseKC[Tuple8F[T1, T2, T3, T4, T5, T6, T7, T8]#λ]
+        & DistributiveKC[Tuple8F[T1, T2, T3, T4, T5, T6, T7, T8]#λ] =
     new ApplicativeKC[Tuple8F[T1, T2, T3, T4, T5, T6, T7, T8]#λ]
       with TraverseKC[Tuple8F[T1, T2, T3, T4, T5, T6, T7, T8]#λ]
       with DistributiveKC[Tuple8F[T1, T2, T3, T4, T5, T6, T7, T8]#λ] {
@@ -312,8 +312,8 @@ object TupleInstances {
 
   implicit def tuple9PerspectiveAllInstances[T1, T2, T3, T4, T5, T6, T7, T8, T9]
       : ApplicativeKC[Tuple9F[T1, T2, T3, T4, T5, T6, T7, T8, T9]#λ]
-        with TraverseKC[Tuple9F[T1, T2, T3, T4, T5, T6, T7, T8, T9]#λ]
-        with DistributiveKC[Tuple9F[T1, T2, T3, T4, T5, T6, T7, T8, T9]#λ] =
+        & TraverseKC[Tuple9F[T1, T2, T3, T4, T5, T6, T7, T8, T9]#λ]
+        & DistributiveKC[Tuple9F[T1, T2, T3, T4, T5, T6, T7, T8, T9]#λ] =
     new ApplicativeKC[Tuple9F[T1, T2, T3, T4, T5, T6, T7, T8, T9]#λ]
       with TraverseKC[Tuple9F[T1, T2, T3, T4, T5, T6, T7, T8, T9]#λ]
       with DistributiveKC[Tuple9F[T1, T2, T3, T4, T5, T6, T7, T8, T9]#λ] {
@@ -379,8 +379,8 @@ object TupleInstances {
 
   implicit def tuple10PerspectiveAllInstances[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10]
       : ApplicativeKC[Tuple10F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10]#λ]
-        with TraverseKC[Tuple10F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10]#λ]
-        with DistributiveKC[Tuple10F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10]#λ] =
+        & TraverseKC[Tuple10F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10]#λ]
+        & DistributiveKC[Tuple10F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10]#λ] =
     new ApplicativeKC[Tuple10F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10]#λ]
       with TraverseKC[Tuple10F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10]#λ]
       with DistributiveKC[Tuple10F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10]#λ] {
@@ -450,8 +450,8 @@ object TupleInstances {
 
   implicit def tuple11PerspectiveAllInstances[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11]
       : ApplicativeKC[Tuple11F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11]#λ]
-        with TraverseKC[Tuple11F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11]#λ]
-        with DistributiveKC[Tuple11F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11]#λ] =
+        & TraverseKC[Tuple11F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11]#λ]
+        & DistributiveKC[Tuple11F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11]#λ] =
     new ApplicativeKC[Tuple11F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11]#λ]
       with TraverseKC[Tuple11F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11]#λ]
       with DistributiveKC[Tuple11F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11]#λ] {
@@ -539,8 +539,8 @@ object TupleInstances {
 
   implicit def tuple12PerspectiveAllInstances[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12]
       : ApplicativeKC[Tuple12F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12]#λ]
-        with TraverseKC[Tuple12F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12]#λ]
-        with DistributiveKC[Tuple12F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12]#λ] =
+        & TraverseKC[Tuple12F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12]#λ]
+        & DistributiveKC[Tuple12F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12]#λ] =
     new ApplicativeKC[Tuple12F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12]#λ]
       with TraverseKC[Tuple12F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12]#λ]
       with DistributiveKC[Tuple12F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12]#λ] {
@@ -637,8 +637,8 @@ object TupleInstances {
 
   implicit def tuple13PerspectiveAllInstances[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13]
       : ApplicativeKC[Tuple13F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13]#λ]
-        with TraverseKC[Tuple13F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13]#λ]
-        with DistributiveKC[Tuple13F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13]#λ] =
+        & TraverseKC[Tuple13F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13]#λ]
+        & DistributiveKC[Tuple13F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13]#λ] =
     new ApplicativeKC[Tuple13F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13]#λ]
       with TraverseKC[Tuple13F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13]#λ]
       with DistributiveKC[Tuple13F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13]#λ] {
@@ -740,8 +740,8 @@ object TupleInstances {
 
   implicit def tuple14PerspectiveAllInstances[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14]
       : ApplicativeKC[Tuple14F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14]#λ]
-        with TraverseKC[Tuple14F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14]#λ]
-        with DistributiveKC[Tuple14F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14]#λ] =
+        & TraverseKC[Tuple14F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14]#λ]
+        & DistributiveKC[Tuple14F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14]#λ] =
     new ApplicativeKC[Tuple14F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14]#λ]
       with TraverseKC[Tuple14F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14]#λ]
       with DistributiveKC[Tuple14F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14]#λ] {
@@ -860,8 +860,8 @@ object TupleInstances {
 
   implicit def tuple15PerspectiveAllInstances[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15]
       : ApplicativeKC[Tuple15F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15]#λ]
-        with TraverseKC[Tuple15F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15]#λ]
-        with DistributiveKC[Tuple15F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15]#λ] =
+        & TraverseKC[Tuple15F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15]#λ]
+        & DistributiveKC[Tuple15F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15]#λ] =
     new ApplicativeKC[Tuple15F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15]#λ]
       with TraverseKC[Tuple15F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15]#λ]
       with DistributiveKC[Tuple15F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15]#λ] {
@@ -985,8 +985,8 @@ object TupleInstances {
 
   implicit def tuple16PerspectiveAllInstances[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16]
       : ApplicativeKC[Tuple16F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16]#λ]
-        with TraverseKC[Tuple16F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16]#λ]
-        with DistributiveKC[Tuple16F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16]#λ] =
+        & TraverseKC[Tuple16F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16]#λ]
+        & DistributiveKC[Tuple16F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16]#λ] =
     new ApplicativeKC[Tuple16F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16]#λ]
       with TraverseKC[Tuple16F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16]#λ]
       with DistributiveKC[Tuple16F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16]#λ] {
@@ -1151,8 +1151,8 @@ object TupleInstances {
       T16,
       T17
   ]: ApplicativeKC[Tuple17F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17]#λ]
-    with TraverseKC[Tuple17F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17]#λ]
-    with DistributiveKC[Tuple17F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17]#λ] =
+    & TraverseKC[Tuple17F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17]#λ]
+    & DistributiveKC[Tuple17F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17]#λ] =
     new ApplicativeKC[Tuple17F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17]#λ]
       with TraverseKC[Tuple17F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17]#λ]
       with DistributiveKC[Tuple17F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17]#λ] {
@@ -1324,8 +1324,8 @@ object TupleInstances {
       T17,
       T18
   ]: ApplicativeKC[Tuple18F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18]#λ]
-    with TraverseKC[Tuple18F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18]#λ]
-    with DistributiveKC[Tuple18F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18]#λ] =
+    & TraverseKC[Tuple18F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18]#λ]
+    & DistributiveKC[Tuple18F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18]#λ] =
     new ApplicativeKC[Tuple18F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18]#λ]
       with TraverseKC[Tuple18F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18]#λ]
       with DistributiveKC[Tuple18F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18]#λ] {
@@ -1512,8 +1512,8 @@ object TupleInstances {
       T18,
       T19
   ]: ApplicativeKC[Tuple19F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19]#λ]
-    with TraverseKC[Tuple19F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19]#λ]
-    with DistributiveKC[
+    & TraverseKC[Tuple19F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19]#λ]
+    & DistributiveKC[
       Tuple19F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19]#λ
     ] =
     new ApplicativeKC[Tuple19F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19]#λ]
@@ -1712,10 +1712,10 @@ object TupleInstances {
       T20
   ]: ApplicativeKC[
     Tuple20F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20]#λ
-  ] with TraverseKC[
+  ] & TraverseKC[
       Tuple20F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20]#λ
     ]
-    with DistributiveKC[
+    & DistributiveKC[
       Tuple20F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20]#λ
     ] =
     new ApplicativeKC[
@@ -1926,10 +1926,10 @@ object TupleInstances {
       T21
   ]: ApplicativeKC[
     Tuple21F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21]#λ
-  ] with TraverseKC[
+  ] & TraverseKC[
       Tuple21F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21]#λ
     ]
-    with DistributiveKC[
+    & DistributiveKC[
       Tuple21F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21]#λ
     ] =
     new ApplicativeKC[
@@ -2147,10 +2147,10 @@ object TupleInstances {
       T22
   ]: ApplicativeKC[
     Tuple22F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22]#λ
-  ] with TraverseKC[
+  ] & TraverseKC[
       Tuple22F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22]#λ
     ]
-    with DistributiveKC[
+    & DistributiveKC[
       Tuple22F[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22]#λ
     ] =
     new ApplicativeKC[

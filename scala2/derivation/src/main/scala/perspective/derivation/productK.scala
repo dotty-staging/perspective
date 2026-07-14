@@ -10,7 +10,7 @@ object Product1K {
   ): Product1K[F, T1] = Product1K[F, T1](p1)
 
   implicit def product1KRepresentableTraverseInstance[T1]
-      : RepresentableKC.Aux[Product1K[*[_], T1], Const[Finite[1], *]] with TraverseKC[Product1K[*[_], T1]] =
+      : RepresentableKC.Aux[Product1K[*[_], T1], Const[Finite[1], *]] & TraverseKC[Product1K[*[_], T1]] =
     new RepresentableKC[Product1K[*[_], T1]] with TraverseKC[Product1K[*[_], T1]] {
       override type RepresentationK[A] = Finite[1]
 
@@ -44,7 +44,7 @@ object Product2K {
   ): Product2K[F, T1, T2] = Product2K[F, T1, T2](p1, p2)
 
   implicit def product2KRepresentableTraverseInstance[T1, T2]
-      : RepresentableKC.Aux[Product2K[*[_], T1, T2], Const[Finite[2], *]] with TraverseKC[Product2K[*[_], T1, T2]] =
+      : RepresentableKC.Aux[Product2K[*[_], T1, T2], Const[Finite[2], *]] & TraverseKC[Product2K[*[_], T1, T2]] =
     new RepresentableKC[Product2K[*[_], T1, T2]] with TraverseKC[Product2K[*[_], T1, T2]] {
       override type RepresentationK[A] = Finite[2]
 
@@ -82,7 +82,7 @@ object Product3K {
 
   implicit def product3KRepresentableTraverseInstance[T1, T2, T3]
       : RepresentableKC.Aux[Product3K[*[_], T1, T2, T3], Const[Finite[3], *]]
-        with TraverseKC[Product3K[*[_], T1, T2, T3]] =
+        & TraverseKC[Product3K[*[_], T1, T2, T3]] =
     new RepresentableKC[Product3K[*[_], T1, T2, T3]] with TraverseKC[Product3K[*[_], T1, T2, T3]] {
       override type RepresentationK[A] = Finite[3]
 
@@ -123,7 +123,7 @@ object Product4K {
 
   implicit def product4KRepresentableTraverseInstance[T1, T2, T3, T4]
       : RepresentableKC.Aux[Product4K[*[_], T1, T2, T3, T4], Const[Finite[4], *]]
-        with TraverseKC[Product4K[*[_], T1, T2, T3, T4]] =
+        & TraverseKC[Product4K[*[_], T1, T2, T3, T4]] =
     new RepresentableKC[Product4K[*[_], T1, T2, T3, T4]] with TraverseKC[Product4K[*[_], T1, T2, T3, T4]] {
       override type RepresentationK[A] = Finite[4]
 
@@ -168,7 +168,7 @@ object Product5K {
 
   implicit def product5KRepresentableTraverseInstance[T1, T2, T3, T4, T5]
       : RepresentableKC.Aux[Product5K[*[_], T1, T2, T3, T4, T5], Const[Finite[5], *]]
-        with TraverseKC[Product5K[*[_], T1, T2, T3, T4, T5]] =
+        & TraverseKC[Product5K[*[_], T1, T2, T3, T4, T5]] =
     new RepresentableKC[Product5K[*[_], T1, T2, T3, T4, T5]] with TraverseKC[Product5K[*[_], T1, T2, T3, T4, T5]] {
       override type RepresentationK[A] = Finite[5]
 
@@ -216,7 +216,7 @@ object Product6K {
 
   implicit def product6KRepresentableTraverseInstance[T1, T2, T3, T4, T5, T6]
       : RepresentableKC.Aux[Product6K[*[_], T1, T2, T3, T4, T5, T6], Const[Finite[6], *]]
-        with TraverseKC[Product6K[*[_], T1, T2, T3, T4, T5, T6]] =
+        & TraverseKC[Product6K[*[_], T1, T2, T3, T4, T5, T6]] =
     new RepresentableKC[Product6K[*[_], T1, T2, T3, T4, T5, T6]]
       with TraverseKC[Product6K[*[_], T1, T2, T3, T4, T5, T6]] {
       override type RepresentationK[A] = Finite[6]
@@ -276,7 +276,7 @@ object Product7K {
 
   implicit def product7KRepresentableTraverseInstance[T1, T2, T3, T4, T5, T6, T7]
       : RepresentableKC.Aux[Product7K[*[_], T1, T2, T3, T4, T5, T6, T7], Const[Finite[7], *]]
-        with TraverseKC[Product7K[*[_], T1, T2, T3, T4, T5, T6, T7]] =
+        & TraverseKC[Product7K[*[_], T1, T2, T3, T4, T5, T6, T7]] =
     new RepresentableKC[Product7K[*[_], T1, T2, T3, T4, T5, T6, T7]]
       with TraverseKC[Product7K[*[_], T1, T2, T3, T4, T5, T6, T7]] {
       override type RepresentationK[A] = Finite[7]
@@ -342,7 +342,7 @@ object Product8K {
 
   implicit def product8KRepresentableTraverseInstance[T1, T2, T3, T4, T5, T6, T7, T8]
       : RepresentableKC.Aux[Product8K[*[_], T1, T2, T3, T4, T5, T6, T7, T8], Const[Finite[8], *]]
-        with TraverseKC[Product8K[*[_], T1, T2, T3, T4, T5, T6, T7, T8]] =
+        & TraverseKC[Product8K[*[_], T1, T2, T3, T4, T5, T6, T7, T8]] =
     new RepresentableKC[Product8K[*[_], T1, T2, T3, T4, T5, T6, T7, T8]]
       with TraverseKC[Product8K[*[_], T1, T2, T3, T4, T5, T6, T7, T8]] {
       override type RepresentationK[A] = Finite[8]
@@ -412,7 +412,7 @@ object Product9K {
 
   implicit def product9KRepresentableTraverseInstance[T1, T2, T3, T4, T5, T6, T7, T8, T9]
       : RepresentableKC.Aux[Product9K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9], Const[Finite[9], *]]
-        with TraverseKC[Product9K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9]] =
+        & TraverseKC[Product9K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9]] =
     new RepresentableKC[Product9K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9]]
       with TraverseKC[Product9K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9]] {
       override type RepresentationK[A] = Finite[9]
@@ -488,7 +488,7 @@ object Product10K {
 
   implicit def product10KRepresentableTraverseInstance[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10]
       : RepresentableKC.Aux[Product10K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10], Const[Finite[10], *]]
-        with TraverseKC[Product10K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10]] =
+        & TraverseKC[Product10K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10]] =
     new RepresentableKC[Product10K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10]]
       with TraverseKC[Product10K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10]] {
       override type RepresentationK[A] = Finite[10]
@@ -580,7 +580,7 @@ object Product11K {
 
   implicit def product11KRepresentableTraverseInstance[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11]
       : RepresentableKC.Aux[Product11K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11], Const[Finite[11], *]]
-        with TraverseKC[Product11K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11]] =
+        & TraverseKC[Product11K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11]] =
     new RepresentableKC[Product11K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11]]
       with TraverseKC[Product11K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11]] {
       override type RepresentationK[A] = Finite[11]
@@ -680,7 +680,7 @@ object Product12K {
 
   implicit def product12KRepresentableTraverseInstance[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12]
       : RepresentableKC.Aux[Product12K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12], Const[Finite[12], *]]
-        with TraverseKC[Product12K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12]] =
+        & TraverseKC[Product12K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12]] =
     new RepresentableKC[Product12K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12]]
       with TraverseKC[Product12K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12]] {
       override type RepresentationK[A] = Finite[12]
@@ -816,7 +816,7 @@ object Product13K {
       : RepresentableKC.Aux[Product13K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13], Const[
         Finite[13],
         *
-      ]] with TraverseKC[Product13K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13]] =
+      ]] & TraverseKC[Product13K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13]] =
     new RepresentableKC[Product13K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13]]
       with TraverseKC[Product13K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13]] {
       override type RepresentationK[A] = Finite[13]
@@ -961,7 +961,7 @@ object Product14K {
   implicit def product14KRepresentableTraverseInstance[T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14]
       : RepresentableKC.Aux[Product14K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14], Const[Finite[
         14
-      ], *]] with TraverseKC[Product14K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14]] =
+      ], *]] & TraverseKC[Product14K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14]] =
     new RepresentableKC[Product14K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14]]
       with TraverseKC[Product14K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14]] {
       override type RepresentationK[A] = Finite[14]
@@ -1116,7 +1116,7 @@ object Product15K {
       : RepresentableKC.Aux[Product15K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15], Const[
         Finite[15],
         *
-      ]] with TraverseKC[Product15K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15]] =
+      ]] & TraverseKC[Product15K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15]] =
     new RepresentableKC[Product15K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15]]
       with TraverseKC[Product15K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15]] {
       override type RepresentationK[A] = Finite[15]
@@ -1298,7 +1298,7 @@ object Product16K {
   ]: RepresentableKC.Aux[Product16K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16], Const[
     Finite[16],
     *
-  ]] with TraverseKC[Product16K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16]] =
+  ]] & TraverseKC[Product16K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16]] =
     new RepresentableKC[Product16K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16]]
       with TraverseKC[Product16K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16]] {
       override type RepresentationK[A] = Finite[16]
@@ -1509,7 +1509,7 @@ object Product17K {
     T16,
     T17
   ], Const[Finite[17], *]]
-    with TraverseKC[Product17K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17]] =
+    & TraverseKC[Product17K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17]] =
     new RepresentableKC[Product17K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17]]
       with TraverseKC[Product17K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17]] {
       override type RepresentationK[A] = Finite[17]
@@ -1731,7 +1731,7 @@ object Product18K {
     T17,
     T18
   ], Const[Finite[18], *]]
-    with TraverseKC[Product18K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18]] =
+    & TraverseKC[Product18K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18]] =
     new RepresentableKC[
       Product18K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18]
     ] with TraverseKC[
@@ -1969,7 +1969,7 @@ object Product19K {
     T18,
     T19
   ], Const[Finite[19], *]]
-    with TraverseKC[
+    & TraverseKC[
       Product19K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19]
     ] =
     new RepresentableKC[
@@ -2220,7 +2220,7 @@ object Product20K {
     T19,
     T20
   ], Const[Finite[20], *]]
-    with TraverseKC[
+    & TraverseKC[
       Product20K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20]
     ] =
     new RepresentableKC[
@@ -2486,7 +2486,7 @@ object Product21K {
     T20,
     T21
   ], Const[Finite[21], *]]
-    with TraverseKC[
+    & TraverseKC[
       Product21K[*[_], T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21]
     ] =
     new RepresentableKC[
@@ -2856,7 +2856,7 @@ object Product22K {
     T21,
     T22
   ], Const[Finite[22], *]]
-    with TraverseKC[Product22K[
+    & TraverseKC[Product22K[
       *[_],
       T1,
       T2,

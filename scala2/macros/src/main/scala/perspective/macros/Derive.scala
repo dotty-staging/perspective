@@ -15,7 +15,7 @@ object Derive {
   def representableK[F[_[_], _], Rep[_]]: RepresentableK[F] { type RepresentationK[A] = Rep[A] } =
     macro DeriveMacros.representableK[F]
 
-  def allK[F[_[_], _], Rep[_]]: TraverseK[F] with RepresentableK[F] { type RepresentationK[A] = Rep[A] } =
+  def allK[F[_[_], _], Rep[_]]: TraverseK[F] & RepresentableK[F] { type RepresentationK[A] = Rep[A] } =
     macro DeriveMacros.allK[F]
 
   def functorKC[F[_[_]]]: FunctorKC[F] = macro DeriveMacros.perspectiveFunctorKC[F]
@@ -27,7 +27,7 @@ object Derive {
   def representableKC[F[_[_]], Rep[_]]: RepresentableKC[F] { type RepresentationK[A] = Rep[A] } =
     macro DeriveMacros.representableKC[F]
 
-  def allKC[F[_[_]], Rep[_]]: TraverseKC[F] with RepresentableKC[F] { type RepresentationK[A] = Rep[A] } =
+  def allKC[F[_[_]], Rep[_]]: TraverseKC[F] & RepresentableKC[F] { type RepresentationK[A] = Rep[A] } =
     macro DeriveMacros.allKC[F]
 
   type Names[A]           = Const[List[String], A]

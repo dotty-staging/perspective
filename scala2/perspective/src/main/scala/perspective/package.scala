@@ -76,7 +76,7 @@ package object perspective extends LowPriorityPackage1 {
 
   type INothing <: Nothing
 
-  implicit val idInstance: TraverseK[IdF#λ] with RepresentableK[IdF#λ] { type RepresentationK[_] = Finite[1] } =
+  implicit val idInstance: TraverseK[IdF#λ] & RepresentableK[IdF#λ] { type RepresentationK[_] = Finite[1] } =
     new TraverseK[IdF#λ] with RepresentableK[IdF#λ] {
       override def traverseK[G[_]: Applicative, A[_], B[_], C](fa: A[C])(f: A ~>: Compose2[G, B, *]): G[B[C]] = f(fa)
 
@@ -96,7 +96,7 @@ package perspective {
   trait LowPriorityPackage1 {
 
     implicit def idInstanceC[T]
-        : TraverseKC[IdFC[T]#λ] with RepresentableKC[IdFC[T]#λ] { type RepresentationK[_] = Finite[1] } =
+        : TraverseKC[IdFC[T]#λ] & RepresentableKC[IdFC[T]#λ] { type RepresentationK[_] = Finite[1] } =
       new TraverseKC[IdFC[T]#λ] with RepresentableKC[IdFC[T]#λ] {
         override def traverseK[G[_]: Applicative, A[_], B[_], C](fa: A[T])(f: A ~>: Compose2[G, B, *]): G[B[T]] = f(fa)
 

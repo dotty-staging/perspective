@@ -4,7 +4,7 @@ package perspective
   * A wrapper around an finite integer domain. Stores the size at the type
   * level.
   */
-case class Finite[N <: Int with Singleton] private (value: Int) {
+case class Finite[N <: Int & Singleton] private (value: Int) {
 
   def +(other: Finite[N])(implicit n: ValueOf[N]): Finite[N] = new Finite((value + other.value) % n.value)
   def *(other: Finite[N])(implicit n: ValueOf[N]): Finite[N] = new Finite((value * other.value) % n.value)
@@ -17,15 +17,15 @@ case class Finite[N <: Int with Singleton] private (value: Int) {
   }
 }
 object Finite {
-  def apply[N <: Int with Singleton: NotZero](size: N, value: Int): Finite[N] =
+  def apply[N <: Int & Singleton: NotZero](size: N, value: Int): Finite[N] =
     new Finite[N](Math.floorMod(value, size))
   
-  def applyUnsage[N <: Int with Singleton](value: Int): Finite[N] = Finite(value)
+  def applyUnsage[N <: Int & Singleton](value: Int): Finite[N] = Finite(value)
 }
 
-trait NotZero[N <: Int with Singleton]
+trait NotZero[N <: Int & Singleton]
 object NotZero {
-  implicit def notZeroN[N <: Int with Singleton]: NotZero[N] = new NotZero[N] {}
+  implicit def notZeroN[N <: Int & Singleton]: NotZero[N] = new NotZero[N] {}
   // Ambigous implicit from two definitions at 0
   implicit val notZeroZero1: NotZero[0] = new NotZero[0] {}
   implicit val notZeroZero2: NotZero[0] = new NotZero[0] {}

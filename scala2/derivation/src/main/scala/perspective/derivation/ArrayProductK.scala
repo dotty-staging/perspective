@@ -6,14 +6,14 @@ import scala.collection.immutable.ArraySeq
 import cats.{Applicative, Id}
 import perspective.{Compose2, Const, Finite, RepresentableKC, TraverseKC, ~>#:, ~>:}
 
-case class ArrayProductK[F[_], N <: Int with Singleton](arr: ArraySeq[F[_]])
+case class ArrayProductK[F[_], N <: Int & Singleton](arr: ArraySeq[F[_]])
 object ArrayProductK {
 
   object NewTypes extends ArrayProductKNewtypes
 
-  def instance[N <: Int with Singleton](
+  def instance[N <: Int & Singleton](
       implicit n: ValueOf[N]
-  ): RepresentableKC.Aux[ArrayProductK[*[_], N], Const[Finite[N], *]] with TraverseKC[ArrayProductK[*[_], N]] =
+  ): RepresentableKC.Aux[ArrayProductK[*[_], N], Const[Finite[N], *]] & TraverseKC[ArrayProductK[*[_], N]] =
     new RepresentableKC[ArrayProductK[*[_], N]] with TraverseKC[ArrayProductK[*[_], N]] {
       override type RepresentationK[A] = Finite[N]
 
