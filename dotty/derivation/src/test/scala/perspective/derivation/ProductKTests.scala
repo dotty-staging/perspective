@@ -32,7 +32,7 @@ class ProductKTests extends AnyFunSuite {
   given instance: InstanceTpe = ProductK.productKInstance[Tup]
 
   val tcInstancesK: ProductK[TC, Tup] = summon[ProductK[TC, Tup]]
-  val tcInstancesList: List[TC[_]] =
+  val tcInstancesList: List[TC[?]] =
     List(
       summon[TC[Int]],
       summon[TC[String]],
@@ -71,8 +71,8 @@ class ProductKTests extends AnyFunSuite {
 
   test("ProductK.traverseK corresponds to List.traverse") {
     assert(
-      tcInstancesK.traverseConst([X] => (tc: TC[X]) => Some(tc): Option[TC[_]]).map(_.toListK) ===
-        tcInstancesList.traverse(tc => Some(tc): Option[TC[_]])
+      tcInstancesK.traverseConst([X] => (tc: TC[X]) => Some(tc): Option[TC[?]]).map(_.toListK) ===
+        tcInstancesList.traverse(tc => Some(tc): Option[TC[?]])
     )
   }
 }

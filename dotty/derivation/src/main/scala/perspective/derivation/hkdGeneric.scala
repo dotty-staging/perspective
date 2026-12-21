@@ -32,8 +32,8 @@ sealed trait HKDGeneric[A]:
   given [X]: Conversion[Index[X], IdxWrapper[X]] = new IdxWrapper(_)
 
   /** Upcast an index to its bound. */
-  inline def upcastIndex[X](idx: Index[X]): IdxWrapper[_ <: ElemTop] =
-    new IdxWrapper(idx).asInstanceOf[IdxWrapper[_ <: ElemTop]]
+  inline def upcastIndex[X](idx: Index[X]): IdxWrapper[? <: ElemTop] =
+    new IdxWrapper(idx).asInstanceOf[IdxWrapper[? <: ElemTop]]
 
   /** The name of the [[A]] type. */
   type TypeName <: String
@@ -322,7 +322,7 @@ trait HKDSumGeneric[A] extends HKDGeneric[A]:
   def indexOf[X <: ElemTop](x: X): Index[X]
 
   /** Same as [[indexOf]] but also works for values of type A. */
-  def indexOfA(a: A): IdxWrapper[_ <: ElemTop] = indexOf(a.asInstanceOf[ElemTop])
+  def indexOfA(a: A): IdxWrapper[? <: ElemTop] = indexOf(a.asInstanceOf[ElemTop])
 
   /**
     * Same as [[indexOfA]] but also essentially casts the value to the unknown
@@ -443,7 +443,7 @@ object HKDSumGeneric:
 
       private lazy val nameMap =
         names
-          .map2K[Index, Const[(Names, IdxWrapper[_ <: ElemTop])]](representable.indicesK)(
+          .map2K[Index, Const[(Names, IdxWrapper[? <: ElemTop])]](representable.indicesK)(
             [Z] => (name: Names, idx: Index[Z]) => (name, upcastIndex(idx))
           )
           .toListK
